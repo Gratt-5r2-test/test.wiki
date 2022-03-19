@@ -1,3 +1,4 @@
+# SystemPack.ini
 <details>
   <summary>DEBUG</summary>
 
@@ -500,3 +501,7 @@
   ; ... specifies which color (RGB: "255 100 50") to use as a fully transparent area in the image.
   ```
 </details>
+
+***
+### See also
+← [Union settings and settings overriding](https://github.com/Gratt-5r2-test/test/wiki/Union-settings-and-settings-overriding) | [How patches works](https://github.com/Gratt-5r2-test/test/wiki/How-patches-works) →
