@@ -1,4 +1,5 @@
 - After the first installation, recommended to restart the PC to apply the new DEP policy
+- See the mouse configurations. Use the Union **DirectX 8** mouse wrapper for a better mouse response or **raw input mode** (no DirectX motion mode) for a better accuracy. This can be useful with using modifications such as [free aiming](https://github.com/szapp/GothicFreeAim).
 
 ***
 ### See also
