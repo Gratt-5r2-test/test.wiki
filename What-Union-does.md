@@ -7,3 +7,7 @@ This package includes System Pack 2.0.
 - Improves stability and performance
 - Allows to run custom engine extension packages (plugins)
 - Allows complex modifications to work better
+
+***
+### See also
+[System requirements](https://github.com/Gratt-5r2-test/test/wiki/System-requirements) →
