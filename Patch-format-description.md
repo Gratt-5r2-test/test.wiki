@@ -556,3 +556,7 @@ Example of the real game patch
     #/patch
 ```
 </details>
+
+***
+### See also
+← [How patches works](https://github.com/Gratt-5r2-test/test/wiki/How-patches-works) | [Engine patches description](https://github.com/Gratt-5r2-test/test/wiki/Engine-patches-description) →
