@@ -1,10 +1,10 @@
 # Main
-It is recommended to use Notepad++ to edit patch files, and also install the syntax highlighting extension from the Resource manager under the `Syntax .patch` section. It is advisable to use only `ANSI` encodings, or `UTF-8` with BOM and `Unicode` with BOM. The rest can lead to unexpected consequences. The startup priority is defined by the underscore at the prefix of the file name. The more underscores, the higher the priority. If there are no underscores, then `Union.patch` is run first, then all the others.
+It is recommended to use Notepad++ to edit patch files, and also install the syntax highlighting extension from the Resource manager under the `Syntax.patch` section. It is advisable to use only `ANSI` encodings, or `UTF-8` with BOM and `Unicode` with BOM. The rest can lead to unexpected consequences. The startup priority is defined by the underscore at the prefix of the file name. The more underscores, the higher the priority. If there are no underscores, then `Union.patch` is run first, then all the others.
 
 <details>
   <summary>Syntax</summary>
 
-```
+```JavaScript
 /*
  * Union PATCH
  * -----------
@@ -55,10 +55,10 @@ It is recommended to use Notepad++ to edit patch files, and also install the syn
      // lines. The use of a single quote (') is interpreted by the patch as
 
      // a sequence of bytes separated by a space.
-    INT GlobalInteger = 100
-    FLOAT GlobalFloat = 200.0
-    HEX GlobalHex     = "300" + "400"
-    BOOL GlobalDeclaration
+     INT GlobalInteger = 100
+     FLOAT GlobalFloat = 200.0
+     HEX GlobalHex     = "300" + "400"
+     BOOL GlobalDeclaration
   #/patch
 
 
@@ -81,21 +81,21 @@ It is recommended to use Notepad++ to edit patch files, and also install the syn
     HexRef     = '12 34 56 78 9A BC'
 
 
-     // a reference variable (a warning will be displayed in the debug console).
-     // Also, if necessary, you can directly work with links without creating any
-     // variables. To do this, instead of a unique identifier, either
-     // number, or INT variable with address. Be careful when using a variable
-     // as the address of such a link, because syntactically this is identical to the definition
+    // a reference variable (a warning will be displayed in the debug console).
+    // Also, if necessary, you can directly work with links without creating any
+    // variables. To do this, instead of a unique identifier, either
+    // number, or INT variable with address. Be careful when using a variable
+    // as the address of such a link, because syntactically this is identical to the definition
 
-     // a reference variable (a warning will be displayed in the debug console).
+    // a reference variable (a warning will be displayed in the debug console).
     FLOAT @0x12345678         = 50.5
     FLOAT @(0x12345678 + 400) = 35.3
     FLOAT @GlobalInteger      = 10.1 // Not a variable! GlobalInteger is an INT variable from
                                       // GLOBAL DATA block, which defines the link address!
 
-     // Links can not only define some memory area, but also parameters
-     // INI files. To do this, instead of the address, you should specify the file: block: parameter.
-     // SystemPack, Game (Gothic.ini), Mod (<Mod> .ini) and Overrides_SP. can be specified as a file.
+    // Links can not only define some memory area, but also parameters
+    // INI files. To do this, instead of the address, you should specify the file: block: parameter.
+    // SystemPack, Game (Gothic.ini), Mod (<Mod> .ini) and Overrides_SP. can be specified as a file.
     // The latter allows you to override the SystemPack values without editing its original object,
     // but having higher priority over it.
     INT @SystemPack:Core:ShowDebugWindow = true
@@ -107,15 +107,14 @@ It is recommended to use Notepad++ to edit patch files, and also install the syn
     // Automatic type casting means that the type of the right operand in the expression
     // will be cast to the type of the left operand. To make an explicit cast,
     // put the name of this type before the operand.
-    INT   Value        = 5
+    INT Value = 5
 
-   FLOAT AutoCast = 10.0 + Value * 5.3 // = 35.0 - data loss, as INT * FLOAT is converted to INT * INT
-   FLOAT ExplicitCast = 10.0 + FLOAT Value * 5.3 // = 36.5 - accuracy does not suffer, since FLOAT INT * FLOAT is converted to FLOAT * FLOAT
+    FLOAT AutoCast = 10.0 + Value * 5.3 // = 35.0 - data loss, as INT * FLOAT is converted to INT * INT
+    FLOAT ExplicitCast = 10.0 + FLOAT Value * 5.3 // = 36.5 - accuracy does not suffer, since FLOAT INT * FLOAT is converted to FLOAT * FLOAT
 
-
-     // Casting to HEX and back works differently. HEX, as it were, removes the type from the object,
-     // converting it to a set of bytes. The reverse operation works according to this principle,
-     // when a set of bytes is cast to some type.
+    // Casting to HEX and back works differently. HEX, as it were, removes the type from the object,
+    // converting it to a set of bytes. The reverse operation works according to this principle,
+    // when a set of bytes is cast to some type.
     INT SourceInt   = 65535
     HEX CastedHex   = HEX SourceInt // = '00 00 FF FF', data size 4 bytes
     INT RestoredInt = INT CastedHex // = 65535
@@ -124,8 +123,8 @@ It is recommended to use Notepad++ to edit patch files, and also install the syn
 
   #patch [Operetor IF]
     // Patches support conditional IF blocks. The expression passed to them must
-     // cast to BOOL. If the value is True, then the block will be executed.
-     // Otherwise - skipped, and if there is an ELSE block, the last one will be executed.
+    // cast to BOOL. If the value is True, then the block will be executed.
+    // Otherwise - skipped, and if there is an ELSE block, the last one will be executed.
     IF BOOL @SystemPack:Core:ShowDebugWindow != true
       MessageBox("Debug window disabled")
     ELSE
@@ -165,8 +164,8 @@ It is recommended to use Notepad++ to edit patch files, and also install the syn
     // binary data will be immediately put into memory, and static blocks
     // patches - excluded from parsing.
  
-    HEX @ 0x007524A6 = 'E9 EB C2 F1 FF'
-    HEX @ 0x0066E796 = '8B 0D 50 16 8D 00 8B 11 6A 05 FF 52 04 3C 01 0F 85 73 40 0E 00 E8 E8 47 16 00 E9 F6 3C 0E 00'
+    HEX @0x007524A6 = 'E9 EB C2 F1 FF'
+    HEX @0x0066E796 = '8B 0D 50 16 8D 00 8B 11 6A 05 FF 52 04 3C 01 0F 85 73 40 0E 00 E8 E8 47 16 00 E9 F6 3C 0E 00'
 
     // If the patch is executed from a VDF volume, a file for such patch
     // will not be created with  static memory, however it can be read if
@@ -333,7 +332,7 @@ Calls from patches can be made using the calling convention of `_cdecl` and `_st
 <details>
   <summary>Syntax</summary>
 
-```
+```PHP
     // API implementation example
     #patch
         INT MB_YESNO        = 0x00000004
@@ -351,26 +350,6 @@ Calls from patches can be made using the calling convention of `_cdecl` and `_st
         IF result == IDYES
             MessageBox("Selected choice YES")
         ELSE
-    #/patch
-```
-</details>
-
-Example of the real game patch
-<details>
-  <summary>Syntax</summary>
-
-```
-    #patch [Lost sound fix in DirectSound3D provider]
-        INT impSetSampleCone = ImportSymbol("Mss32.dll", "_AIL_set_3D_sample_cone@16")
-        IF impSetSampleCone
-            FLOAT inner = 360.0
-            FLOAT outer = 0.0
-            #assembler [impSetSampleCone]
-                mov     dword ptr [esp+8h], $inner
-                mov     dword ptr [esp+0Ch], $outer
-                orgcode
-            #/assembler
-        END
     #/patch
 ```
 </details>
@@ -397,7 +376,7 @@ An example of passing a value from variableA to variableB
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     #patch
       INT variableA = 10
       INT variableB
@@ -416,7 +395,7 @@ An example of multiple output of MessageBoxA from winAPI. Loop showing MessageBo
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     // Using patches and assembler inserts, we implement a block,
     // which will print messages to the screen until
     // the user agrees to the repeat it.
@@ -457,7 +436,7 @@ Example of the real game patch
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     #patch [Disable inventory key in dialogs]
         #assembler [DisableInvKey]
             push    ecx
@@ -482,12 +461,12 @@ They also automatically create a jump back to the original function.
 Well, in conclusion - insertions remember the instructions replaced by themselves and allow, if necessary, to call them with the `orgcode` command. In this case, the original instructions will be additionally cleaned up with the `nop` instruction so that the debugger can correctly disassemble the changed memory range.
 
 1. An advanced instruction is considered if the name of such an insertion is an address and does not contain any parameters. A transition to this insertion will be created automatically. Implementation example:
-```
+```asm
 #assembler [0x0068CF02]
 ```
 
 2. The insertion creates a return transition automatically, but if you need to specify the return address manually, the address can be specified in the parameters of the closing tag:
-```
+```asm
 #/assembler [0x0068CF08]
 ```
 
@@ -495,7 +474,7 @@ Well, in conclusion - insertions remember the instructions replaced by themselve
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     #patch [Close alpha-lines on multipage documents]
         #assembler [0x0068CF06]
             mov     ebx, [edi+48h]
@@ -509,14 +488,14 @@ Well, in conclusion - insertions remember the instructions replaced by themselve
 
 When referring to `orgcode`, you can skip some of the original instructions if they are not needed. The `+` operator is used for this.
 As an example, we have the following code, in which we only need to replace the imul instruction:
-```
+```asm
 0068CF02    imul    eax, [edi+40h]        4 bytes
 0068CF06    add     ecx, eax              2 bytes
 0068CF08    mov     [esp+24h+var_8], ecx  4 bytes
 0068CF0C    lea     esp, [esp+0]          4 bytes
 ```
 When creating an insert, a 5-byte jump will be placed in this code. It will completely overwrite the imul instruction, but also add, since at least 5 bytes must be replaced. Thus, in orgcode there will be two instructions, the sum of the sizes of which gives 6 bytes. The modified code will look like this:
-```
+```asm
 0068CF02    jmp     [asm]                 5 bytes
 0068CF07    nop                           1 byte
 0068CF08    mov     [esp+24h+var_8], ecx  4 bytes
@@ -528,7 +507,7 @@ To do this, we use the `+` operator, indicating how many instructions to shift t
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     #patch [Close alpha-lines on multipage documents]
         #assembler [0x0068CF02]
             imul    eax, [$multiplier]
@@ -545,7 +524,7 @@ Example of the real game patch
 <details>
   <summary>Syntax</summary>
 
-```
+```asm
     #patch [Dont reset active npcs at midnight]
         #assembler [0x0069E543]
             orgcode
