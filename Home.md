@@ -1,4 +1,3 @@
-# Gothic-Union
 ## About Union
 ### What is Union
   - [What Union does](https://github.com/Gratt-5r2-test/test/wiki/What-Union-does)
