@@ -328,7 +328,7 @@ INT GetRefAddress(HEX or INT or FLOAT reference)
 </details>
 
 # API calls
-Calls from patches can be made using the calling convention of _cdecl and _stdcall at a known or imported address. To call an arbitrary function, it is enough to cast its address HEX @. The number and types of parameters are ignored and controlled exclusively by the programmer. An example of calling the MessageBoxA function using the call API:
+Calls from patches can be made using the calling convention of `_cdecl` and `_stdcall` at a known or imported address. To call an arbitrary function, it is enough to cast its address `HEX@`. The number and types of parameters are ignored and controlled exclusively by the programmer. An example of calling the MessageBoxA function using the call API:
 
 <details>
   <summary>Syntax</summary>
