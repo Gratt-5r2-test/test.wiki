@@ -203,3 +203,7 @@
 200| |Relax ranged weapon after remove|Fix for bows and crossbows on back playing endless animations
 201| |Disallow locking focus non-npc objects|Prevents fixing focus on any objects other than npc
 </details>
+
+***
+### See also
+← [Patch format description](https://github.com/Gratt-5r2-test/test/wiki/Patch-format-description) | [TODO](https://github.com/Gratt-5r2-test/test/wiki/Engine-patches-description) →
