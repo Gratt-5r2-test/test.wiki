@@ -5,3 +5,7 @@ GAME.SaveDATinASCII = true
 SPLASH.KinescopeEffect = 0.5
 ```
 Recommended not to change the parameters in the `[DEBUG]` section unnecessarily.
+
+***
+### See also
+← [Recommendations](https://github.com/Gratt-5r2-test/test/wiki/Recommendations) | [Settings description](https://github.com/Gratt-5r2-test/test/wiki/Settings-description) →
