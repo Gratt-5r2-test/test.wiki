@@ -1,0 +1,1 @@
+- After the first installation, recommended to restart the PC to apply the new DEP policy
